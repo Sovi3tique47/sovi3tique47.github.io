@@ -1,0 +1,46 @@
+import { Client, GatewayIntentBits } from "discord.js";
+import dotenv from "dotenv";
+
+dotenv.config();
+
+const client = new Client({
+  intents: [
+    GatewayIntentBits.Guilds,
+    GatewayIntentBits.GuildMessages,
+    GatewayIntentBits.MessageContent
+  ]
+});
+
+const PREFIX = "!";
+
+client.once("ready", () => {
+  console.log(`🤖 Bot connecté : ${client.user.tag}`);
+});
+
+client.on("messageCreate", (message) => {
+  if (message.author.bot) return;
+
+  if (message.content === "!ping") {
+    message.reply("🏓 Pong !");
+  }
+
+  if (message.content === "!blague") {
+    const jokes = [
+      "Pourquoi les programmeurs aiment l’hiver ? Parce qu’il n’y a pas de bugs.",
+      "Un dev sans café, c’est comme un code sans bug… ça n’existe pas.",
+      "JavaScript, c’est magique : parfois ça marche, parfois non."
+    ];
+    message.reply(jokes[Math.floor(Math.random() * jokes.length)]);
+  }
+
+  if (message.content === "!help") {
+    message.reply("📖 Commandes : !ping, !blague");
+  }
+
+  // Réponse automatique si on mentionne le bot
+  if (message.mentions.has(client.user)) {
+    message.reply("👋 Salut ! Tape `!help` pour voir ce que je sais faire !");
+  }
+});
+
+client.login(process.env.DISCORD_TOKEN);
